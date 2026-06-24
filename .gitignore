@@ -1,0 +1,40 @@
+# =============================================================================
+# .gitignore — riya-singh-portfolio
+# Static HTML/CSS/JS portfolio — no build step required.
+# =============================================================================
+
+# ── OS generated files ──────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ── Editor & IDE directories ─────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Node (if a dev-server or tooling is ever added) ──────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# ── Temporary / build artefacts ──────────────────────────────────────────────
+dist/
+build/
+.cache/
+*.log
+
+# ── Environment files (never commit secrets) ─────────────────────────────────
+.env
+.env.local
+.env.*.local

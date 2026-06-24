@@ -1,0 +1,372 @@
+/* ==========================================================================
+   main.css — Riya Singh Portfolio
+   Design tokens, global reset, typography, layout helpers, and all
+   component styles for the space-themed portfolio.
+   ========================================================================== */
+
+/* ---------- Design Tokens (CSS Custom Properties) ---------- */
+:root {
+  /* Color palette */
+  --bg:        #030308;
+  --panel:     #0c0c18;
+  --panel-alt: #11132a;
+  --border:    #262640;
+  --violet:    #7c3aed;
+  --cyan:      #67e8f9;
+  --amber:     #fbbf24;
+  --green:     #22c55e;
+  --text:      #f0eeff;
+  --text-dim:  #9a9ac2;
+  --metal:     #5a5a8a;
+  --hazard:    #f4c430;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+  --font-body:    'Inter', sans-serif;
+}
+
+/* ---------- Global Reset ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background:   var(--bg);
+  color:        var(--text);
+  font-family:  var(--font-body);
+  line-height:  1.5;
+  overflow-x:   hidden;
+}
+/* Lock scroll during intro animation */
+body.intro-active { overflow: hidden; height: 100vh; }
+a { color: inherit; }
+
+/* ==========================================================================
+   AMBIENT BACKGROUND
+   ========================================================================== */
+#bg-field { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+#bg-field svg { width: 100%; height: 100%; }
+
+/* ==========================================================================
+   NAVIGATION
+   ========================================================================== */
+nav {
+  position:       fixed;
+  top: 0; left: 0; right: 0;
+  z-index:        50;
+  display:        flex;
+  align-items:    center;
+  justify-content: space-between;
+  padding:        18px clamp(20px, 5vw, 48px);
+  font-family:    var(--font-mono);
+  font-size:      12.5px;
+  letter-spacing: 1.5px;
+  background:     rgba(3, 3, 8, 0.55);
+  backdrop-filter: blur(10px);
+  border-bottom:  1px solid var(--border);
+  /* Hidden until intro completes */
+  opacity:        0;
+  transition:     opacity 0.7s ease;
+}
+body.intro-done nav { opacity: 1; }
+
+.nav-id             { color: var(--cyan); font-weight: 700; }
+.nav-id span        { color: var(--text-dim); font-weight: 400; }
+.nav-links          { display: flex; gap: 28px; }
+.nav-links a        { text-decoration: none; color: var(--text-dim); transition: color 0.2s; }
+.nav-links a:hover  { color: var(--cyan); }
+.nav-status         { display: flex; align-items: center; gap: 6px; color: var(--text-dim); }
+
+/* Pulsing green "online" indicator */
+.pulse-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: blink 1.8s infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+@media (max-width: 680px) { .nav-links { display: none; } }
+
+/* ==========================================================================
+   INTRO OVERLAY
+   ========================================================================== */
+#intro-overlay { position: fixed; inset: 0; z-index: 9999; background: #000; }
+.intro-stage   { position: relative; width: 100%; height: 100%; overflow: hidden; }
+#stars-svg     { display: block; }
+#skipBtn       { cursor: pointer; user-select: none; }
+
+/* ==========================================================================
+   LAYOUT HELPERS
+   ========================================================================== */
+.wrap    { position: relative; z-index: 1; }
+.section { max-width: 1120px; margin: 0 auto; padding: 130px 48px; }
+@media (max-width: 760px) { .section { padding: 90px 22px; } }
+
+/* Section eyebrow labels */
+.eyebrow {
+  font-family:    var(--font-mono);
+  font-size:      12px;
+  letter-spacing: 3px;
+  color:          var(--cyan);
+  text-transform: uppercase;
+  display:        flex;
+  align-items:    center;
+  gap:            10px;
+  margin-bottom:  14px;
+}
+.eyebrow::before { content: ''; width: 18px; height: 1px; background: var(--cyan); }
+
+h2 {
+  font-family:  var(--font-display);
+  font-weight:  700;
+  font-size:    clamp(1.7rem, 4vw, 2.5rem);
+  margin-bottom: 42px;
+}
+
+/* Scroll-triggered reveal animation */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+#hero       { min-height: 100vh; display: flex; align-items: center; padding-top: 90px; }
+.hero-inner { max-width: 1120px; margin: 0 auto; padding: 0 48px; width: 100%; }
+@media (max-width: 760px) { .hero-inner { padding: 0 22px; } }
+
+.hero-tag  { font-family: var(--font-mono); font-size: 13px; letter-spacing: 2px; color: var(--amber); }
+h1 {
+  font-family:   var(--font-display);
+  font-weight:   700;
+  font-size:     clamp(2.6rem, 8vw, 5.2rem);
+  line-height:   1.02;
+  margin:        14px 0 10px;
+}
+.hero-role { font-family: var(--font-mono); font-size: 14px; letter-spacing: 3px; color: var(--cyan); margin-bottom: 22px; }
+.hero-bio  { max-width: 60ch; color: var(--text-dim); font-size: 1.02rem; }
+
+/* CTA buttons */
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
+.btn {
+  font-family:    var(--font-mono);
+  font-size:      13px;
+  letter-spacing: 1px;
+  padding:        14px 26px;
+  border-radius:  3px;
+  cursor:         pointer;
+  text-decoration: none;
+  display:        inline-flex;
+  align-items:    center;
+  gap:            8px;
+  transition:     transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s, color 0.2s;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--violet), var(--cyan));
+  color:       #04040a;
+  font-weight: 700;
+  box-shadow:  0 0 24px rgba(124, 58, 237, 0.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 32px rgba(124, 58, 237, 0.55); }
+.btn-outline { border: 1px solid var(--border); color: var(--text); background: transparent; }
+.btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+/* Stats strip */
+.stats {
+  display:      flex;
+  gap:          clamp(24px, 6vw, 48px);
+  flex-wrap:    wrap;
+  margin-top:   54px;
+  padding-top:  30px;
+  border-top:   1px solid var(--border);
+}
+.stat .num   { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--cyan); }
+.stat .label { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-dim); letter-spacing: 1.5px; margin-top: 2px; }
+
+/* ==========================================================================
+   PANELS & CHIPS (reusable card primitives)
+   ========================================================================== */
+.panel {
+  background:    var(--panel);
+  border:        1px solid var(--border);
+  border-radius: 6px;
+  padding:       26px;
+  position:      relative;
+}
+.panel-label {
+  font-family:    var(--font-mono);
+  font-size:      11px;
+  letter-spacing: 2px;
+  color:          var(--text-dim);
+  display:        flex;
+  align-items:    center;
+  gap:            8px;
+  margin-bottom:  16px;
+}
+.panel-label .dot { width: 6px; height: 6px; border-radius: 50%; }
+
+.chip {
+  font-family:   var(--font-mono);
+  font-size:     11.5px;
+  padding:       6px 12px;
+  border:        1px solid var(--border);
+  border-radius: 20px;
+  color:         var(--text-dim);
+  background:    rgba(255, 255, 255, 0.02);
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ==========================================================================
+   ABOUT / DOSSIER SECTION
+   ========================================================================== */
+.about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; }
+@media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
+
+/* ID card table layout */
+.id-card { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 6px; padding: 28px; }
+.id-row  {
+  display:         flex;
+  justify-content: space-between;
+  font-family:     var(--font-mono);
+  font-size:       12.5px;
+  padding:         10px 0;
+  border-bottom:   1px dashed var(--border);
+  color:           var(--text-dim);
+}
+.id-row span:last-child { color: var(--text); }
+.id-row:last-child       { border-bottom: none; }
+
+/* ==========================================================================
+   SYSTEMS / SKILLS SECTION
+   ========================================================================== */
+.sys-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+
+/* ==========================================================================
+   MISSION LOG / EXPERIENCE SECTION
+   ========================================================================== */
+.timeline { position: relative; padding-left: 34px; border-left: 2px solid var(--border); }
+.log-entry { position: relative; margin-bottom: 50px; }
+.log-entry:last-child { margin-bottom: 0; }
+/* Timeline dot marker */
+.log-entry::before {
+  content:       '';
+  position:      absolute;
+  left:          -41px; top: 5px;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background:    var(--bg);
+  border:        2px solid var(--cyan);
+  box-shadow:    0 0 10px var(--cyan);
+}
+.log-date { font-family: var(--font-mono); font-size: 12px; color: var(--amber); letter-spacing: 1px; margin-bottom: 6px; }
+.log-role { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; }
+.log-org  { color: var(--text-dim); font-size: 0.95rem; margin: 2px 0 14px; }
+.log-bullets { padding-left: 20px; color: var(--text-dim); line-height: 1.75; font-size: 0.94rem; margin-bottom: 14px; }
+.log-bullets li { margin-bottom: 8px; }
+
+/* ==========================================================================
+   PROJECTS SECTION
+   ========================================================================== */
+.proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+@media (max-width: 760px) { .proj-grid { grid-template-columns: 1fr; } }
+
+.project-card {
+  background:    var(--panel);
+  border:        1px solid var(--border);
+  border-radius: 8px;
+  padding:       28px;
+  display:       flex;
+  flex-direction: column;
+  gap:           16px;
+  transition:    border-color 0.25s, transform 0.25s;
+}
+.project-card:hover { border-color: var(--cyan); transform: translateY(-3px); }
+
+/* Porthole icon container */
+.porthole {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background:  radial-gradient(circle at 35% 30%, #173848, #04040a);
+  border:      4px solid var(--metal);
+  display:     flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:  inset 0 0 12px rgba(103, 232, 249, 0.45), 0 0 10px rgba(103, 232, 249, 0.15);
+  flex-shrink: 0;
+}
+.proj-head  { display: flex; align-items: center; gap: 16px; }
+.proj-title { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; }
+.proj-desc  { color: var(--text-dim); font-size: 0.93rem; line-height: 1.65; }
+
+/* Status badges */
+.status {
+  display:       inline-flex;
+  align-items:   center;
+  gap:           6px;
+  font-family:   var(--font-mono);
+  font-size:     10.5px;
+  letter-spacing: 1px;
+  padding:       4px 10px;
+  border-radius: 12px;
+  border:        1px solid var(--border);
+  width:         fit-content;
+}
+.status .sdot { width: 6px; height: 6px; border-radius: 50%; }
+.status.active .sdot { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.status.review .sdot { background: var(--amber); box-shadow: 0 0 6px var(--amber); }
+
+.proj-links { display: flex; gap: 14px; margin-top: auto; padding-top: 6px; }
+.proj-link  {
+  font-family:     var(--font-mono);
+  font-size:       12px;
+  color:           var(--cyan);
+  text-decoration: none;
+  display:         flex;
+  align-items:     center;
+  gap:             6px;
+}
+.proj-link:hover { text-decoration: underline; }
+
+/* ==========================================================================
+   TRAINING LOG / EXTRACURRICULAR SECTION
+   ========================================================================== */
+.train-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 760px) { .train-row { grid-template-columns: 1fr; } }
+
+.train-card { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 20px; }
+.train-card .t-title { font-family: var(--font-display); font-weight: 600; font-size: 1rem; margin-bottom: 4px; }
+.train-card .t-venue { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-dim); }
+.train-card p        { color: var(--text-dim); font-size: 0.85rem; margin-top: 8px; }
+
+/* ==========================================================================
+   COMMS / CONTACT SECTION
+   ========================================================================== */
+.comms-panel { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; padding: 36px; }
+.comms-grid  { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+@media (max-width: 600px) { .comms-grid { grid-template-columns: 1fr; } }
+
+.comm-row    { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+.comm-channel { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-dim); letter-spacing: 1.5px; }
+.comm-value  { font-family: var(--font-mono); font-size: 13.5px; color: var(--text); text-decoration: none; }
+.comm-value:hover { color: var(--cyan); }
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+footer {
+  text-align:     center;
+  padding:        40px 20px 60px;
+  font-family:    var(--font-mono);
+  font-size:      11px;
+  color:          var(--text-dim);
+  letter-spacing: 1.5px;
+}
+/* Blinking cursor character in footer */
+footer .cursor {
+  display:    inline-block;
+  width:      7px;
+  background: var(--cyan);
+  animation:  blink 1s steps(1) infinite;
+  margin-left: 4px;
+}

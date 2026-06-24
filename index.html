@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riya Singh — Full-Stack · Mobile · Cloud Engineer</title>
+
+  <!-- ── SEO & social meta ── -->
+  <meta name="description"  content="Portfolio of Riya Singh — CS undergraduate specialising in Full-Stack, Mobile (Flutter), and Cloud (Azure) engineering.">
+  <meta name="author"       content="Riya Singh">
+  <meta property="og:title" content="Riya Singh — Full-Stack · Mobile · Cloud Engineer">
+  <meta property="og:description" content="Interactive space-themed portfolio showcasing projects, internships, and skills.">
+  <meta property="og:type"  content="website">
+
+  <!-- ── Google Fonts ── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- ── Stylesheet ── -->
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="intro-active">
+
+<!-- ===============================================================
+     AMBIENT BACKGROUND
+     Fixed SVG layer rendered behind all page content.
+     Stars and nebula blobs are injected by background.js.
+     =============================================================== -->
+<div id="bg-field">
+  <svg id="bg-svg" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice"></svg>
+</div>
+
+<!-- ===============================================================
+     NAVIGATION
+     Hidden (opacity:0) until the intro overlay finishes.
+     The `intro-done` class on <body> triggers its CSS transition.
+     =============================================================== -->
+<nav>
+  <div class="nav-id">R.SINGH <span>// SECTION-07</span></div>
+  <div class="nav-links">
+    <a href="#about">DOSSIER</a>
+    <a href="#systems">SYSTEMS</a>
+    <a href="#log">LOG</a>
+    <a href="#projects">PROJECTS</a>
+    <a href="#comms">COMMS</a>
+  </div>
+  <div class="nav-status"><span class="pulse-dot"></span>ONLINE</div>
+</nav>
+
+<!-- ===============================================================
+     INTRO OVERLAY
+     Full-screen animated sequence with airlock doors, UFO, and
+     descending character. Controlled entirely by intro.js.
+     =============================================================== -->
+<div id="intro-overlay">
+  <div class="intro-stage" id="stage">
+    <svg id="stars-svg" width="100%" height="100%" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice">
+
+      <!-- ── SVG gradient & pattern definitions ── -->
+      <defs>
+        <!-- Nebula glows -->
+        <radialGradient id="nebula1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"   stop-color="#7c3aed" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="nebula2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"   stop-color="#06b6d4" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- Airlock door glow burst -->
+        <radialGradient id="doorGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"   stop-color="#fff"    stop-opacity="1"/>
+          <stop offset="40%"  stop-color="#c4b5fd" stop-opacity="0.8"/>
+          <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- UFO body shading -->
+        <linearGradient id="ufoBody" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#d4d4f5"/>
+          <stop offset="50%"  stop-color="#8b8bc4"/>
+          <stop offset="100%" stop-color="#5a5a8a"/>
+        </linearGradient>
+        <radialGradient id="ufoDome" cx="50%" cy="30%" r="70%">
+          <stop offset="0%"   stop-color="#a5f3fc"/>
+          <stop offset="100%" stop-color="#0e7490" stop-opacity="0.6"/>
+        </radialGradient>
+
+        <!-- Realistic airlock door metal surfaces -->
+        <linearGradient id="hullMetal" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#74749c"/>
+          <stop offset="45%"  stop-color="#3d3d5c"/>
+          <stop offset="100%" stop-color="#1b1b2e"/>
+        </linearGradient>
+        <linearGradient id="hullMetalDark" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#2a2a44"/>
+          <stop offset="100%" stop-color="#101020"/>
+        </linearGradient>
+        <radialGradient id="portholeGlass" cx="40%" cy="30%" r="75%">
+          <stop offset="0%"   stop-color="#bff4ff" stop-opacity="0.9"/>
+          <stop offset="55%"  stop-color="#0e7490" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#020208" stop-opacity="0.95"/>
+        </radialGradient>
+
+        <!-- Hazard stripe pattern on door edges -->
+        <pattern id="hazardStripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="14" height="14" fill="#15150f"/>
+          <rect width="7"  height="14" fill="#f4c430"/>
+        </pattern>
+      </defs>
+
+      <!-- Background fill and nebula blobs -->
+      <rect x="0" y="0" width="800" height="520" fill="#030308"/>
+      <ellipse cx="180" cy="120" rx="260" ry="200" fill="url(#nebula1)"/>
+      <ellipse cx="650" cy="380" rx="280" ry="220" fill="url(#nebula2)"/>
+
+      <!-- Stars injected by intro.js -->
+      <g id="starfield"></g>
+
+      <!-- ── Airlock frame (revealed as doors retract) ── -->
+      <g id="airlockFrame">
+        <circle cx="400" cy="260" r="148" fill="none" stroke="url(#hullMetal)"  stroke-width="46"/>
+        <circle cx="400" cy="260" r="148" fill="none" stroke="#08080f"           stroke-width="2"  opacity="0.6"/>
+        <circle cx="400" cy="260" r="125" fill="none" stroke="#67e8f9"           stroke-width="1.5" opacity="0.35"/>
+        <!-- Bolt positions around ring -->
+        <g fill="#0c0c18" stroke="#8a8ab8" stroke-width="1">
+          <circle cx="530"   cy="260"   r="6"/>
+          <circle cx="491.9" cy="351.9" r="6"/>
+          <circle cx="400"   cy="390"   r="6"/>
+          <circle cx="308.1" cy="351.9" r="6"/>
+          <circle cx="270"   cy="260"   r="6"/>
+          <circle cx="308.1" cy="168.1" r="6"/>
+          <circle cx="400"   cy="130"   r="6"/>
+          <circle cx="491.9" cy="168.1" r="6"/>
+        </g>
+        <!-- Amber status lights top of frame -->
+        <g>
+          <circle cx="386" cy="135" r="3.5" fill="#fbbf24"><animate attributeName="opacity" values="1;0.2;1"   dur="1.3s" repeatCount="indefinite"/></circle>
+          <circle cx="414" cy="135" r="3.5" fill="#fbbf24"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.3s" repeatCount="indefinite"/></circle>
+        </g>
+      </g>
+
+      <!-- ── Airlock doors (animated by intro.js) ── -->
+      <g id="doorGroup">
+
+        <!-- LEFT DOOR -->
+        <g id="doorLeft" transform="translate(0,0)">
+          <rect x="0" y="0" width="400" height="520" fill="url(#hullMetal)"/>
+          <!-- Horizontal panel lines -->
+          <line x1="0" y1="130" x2="400" y2="130" stroke="#0e0e1c" stroke-width="3"/>
+          <line x1="0" y1="260" x2="400" y2="260" stroke="#0e0e1c" stroke-width="3"/>
+          <line x1="0" y1="390" x2="400" y2="390" stroke="#0e0e1c" stroke-width="3"/>
+          <!-- Rivet rows -->
+          <g fill="#0c0c18" stroke="#7a7aa0" stroke-width="0.6">
+            <circle cx="18"  cy="130" r="3"/><circle cx="130" cy="130" r="3"/><circle cx="250" cy="130" r="3"/><circle cx="350" cy="130" r="3"/>
+            <circle cx="18"  cy="260" r="3"/><circle cx="130" cy="260" r="3"/><circle cx="250" cy="260" r="3"/><circle cx="350" cy="260" r="3"/>
+            <circle cx="18"  cy="390" r="3"/><circle cx="130" cy="390" r="3"/><circle cx="250" cy="390" r="3"/><circle cx="350" cy="390" r="3"/>
+          </g>
+          <!-- Porthole window -->
+          <circle cx="140" cy="208" r="46" fill="#04040a" stroke="url(#hullMetalDark)" stroke-width="8"/>
+          <circle cx="140" cy="208" r="38" fill="url(#portholeGlass)"/>
+          <circle cx="140" cy="208" r="46" fill="none" stroke="#67e8f9" stroke-width="1.2" opacity="0.45"/>
+          <!-- Hazard stripe on inner edge -->
+          <rect x="360" y="0" width="22" height="520" fill="url(#hazardStripes)" opacity="0.85"/>
+          <rect x="386" y="0" width="6"  height="520" fill="#08080f"/>
+          <!-- Locking bolt slots -->
+          <g fill="#2a2a40" stroke="#67e8f9" stroke-width="0.5" opacity="0.85">
+            <rect x="390" y="24"  width="8" height="20"/>
+            <rect x="390" y="74"  width="8" height="20"/>
+            <rect x="390" y="124" width="8" height="20"/>
+            <rect x="390" y="176" width="8" height="20"/>
+            <rect x="390" y="226" width="8" height="20"/>
+            <rect x="390" y="276" width="8" height="20"/>
+            <rect x="390" y="326" width="8" height="20"/>
+            <rect x="390" y="376" width="8" height="20"/>
+            <rect x="390" y="426" width="8" height="20"/>
+            <rect x="390" y="476" width="8" height="20"/>
+          </g>
+          <!-- Status LEDs top-left -->
+          <g>
+            <circle cx="26" cy="55" r="4" fill="#22c55e"><animate attributeName="opacity" values="1;0.3;1"   dur="1.6s" repeatCount="indefinite"/></circle>
+            <circle cx="26" cy="72" r="4" fill="#fbbf24"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" repeatCount="indefinite"/></circle>
+          </g>
+          <text x="200" y="470" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="#6a6a96" letter-spacing="3" opacity="0.75">AIRLOCK · SECTION A-07</text>
+        </g>
+
+        <!-- RIGHT DOOR -->
+        <g id="doorRight" transform="translate(400,0)">
+          <rect x="0" y="0" width="400" height="520" fill="url(#hullMetal)"/>
+          <!-- Horizontal panel lines -->
+          <line x1="0" y1="130" x2="400" y2="130" stroke="#0e0e1c" stroke-width="3"/>
+          <line x1="0" y1="260" x2="400" y2="260" stroke="#0e0e1c" stroke-width="3"/>
+          <line x1="0" y1="390" x2="400" y2="390" stroke="#0e0e1c" stroke-width="3"/>
+          <!-- Rivet rows -->
+          <g fill="#0c0c18" stroke="#7a7aa0" stroke-width="0.6">
+            <circle cx="50"  cy="130" r="3"/><circle cx="170" cy="130" r="3"/><circle cx="270" cy="130" r="3"/><circle cx="382" cy="130" r="3"/>
+            <circle cx="50"  cy="260" r="3"/><circle cx="170" cy="260" r="3"/><circle cx="270" cy="260" r="3"/><circle cx="382" cy="260" r="3"/>
+            <circle cx="50"  cy="390" r="3"/><circle cx="170" cy="390" r="3"/><circle cx="270" cy="390" r="3"/><circle cx="382" cy="390" r="3"/>
+          </g>
+          <!-- Porthole window -->
+          <circle cx="260" cy="208" r="46" fill="#04040a" stroke="url(#hullMetalDark)" stroke-width="8"/>
+          <circle cx="260" cy="208" r="38" fill="url(#portholeGlass)"/>
+          <circle cx="260" cy="208" r="46" fill="none" stroke="#67e8f9" stroke-width="1.2" opacity="0.45"/>
+          <!-- Hazard stripe on inner edge -->
+          <rect x="18" y="0" width="22" height="520" fill="url(#hazardStripes)" opacity="0.85"/>
+          <rect x="8"  y="0" width="6"  height="520" fill="#08080f"/>
+          <!-- Locking bolt slots -->
+          <g fill="#2a2a40" stroke="#67e8f9" stroke-width="0.5" opacity="0.85">
+            <rect x="2" y="24"  width="8" height="20"/>
+            <rect x="2" y="74"  width="8" height="20"/>
+            <rect x="2" y="124" width="8" height="20"/>
+            <rect x="2" y="176" width="8" height="20"/>
+            <rect x="2" y="226" width="8" height="20"/>
+            <rect x="2" y="276" width="8" height="20"/>
+            <rect x="2" y="326" width="8" height="20"/>
+            <rect x="2" y="376" width="8" height="20"/>
+            <rect x="2" y="426" width="8" height="20"/>
+            <rect x="2" y="476" width="8" height="20"/>
+          </g>
+          <!-- Status LEDs top-right -->
+          <g>
+            <circle cx="374" cy="55" r="4" fill="#fbbf24"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" repeatCount="indefinite"/></circle>
+            <circle cx="374" cy="72" r="4" fill="#22c55e"><animate attributeName="opacity" values="1;0.3;1"   dur="1.6s" repeatCount="indefinite"/></circle>
+          </g>
+          <text x="200" y="470" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="#6a6a96" letter-spacing="3" opacity="0.75">AIRLOCK · SECTION A-07</text>
+        </g>
+      </g><!-- /doorGroup -->
+
+      <!-- Glow burst at centre when doors part (r and opacity animated by intro.js) -->
+      <circle id="doorGlowCircle" cx="400" cy="260" r="0" fill="url(#doorGlow)" opacity="0"/>
+
+      <!-- ── UFO (opacity & scale animated by intro.js) ── -->
+      <g id="ufoGroup" opacity="0" transform="translate(400,260) scale(0.2)">
+        <ellipse cx="0" cy="10"  rx="120" ry="18" fill="#000" opacity="0.3"/>
+        <ellipse cx="0" cy="0"   rx="100" ry="22" fill="url(#ufoBody)" stroke="#9d9dd4" stroke-width="2"/>
+        <ellipse cx="0" cy="-8"  rx="55"  ry="32" fill="url(#ufoDome)" stroke="#67e8f9" stroke-width="1.5"/>
+        <!-- Running lights -->
+        <circle cx="-70" cy="2"  r="5" fill="#fbbf24"><animate attributeName="opacity" values="1;0.2;1"   dur="1s" repeatCount="indefinite"/></circle>
+        <circle cx="-35" cy="10" r="5" fill="#fbbf24"><animate attributeName="opacity" values="0.2;1;0.2" dur="1s" repeatCount="indefinite"/></circle>
+        <circle cx="0"   cy="13" r="5" fill="#fbbf24"><animate attributeName="opacity" values="1;0.2;1"   dur="1s" begin="0.3s" repeatCount="indefinite"/></circle>
+        <circle cx="35"  cy="10" r="5" fill="#fbbf24"><animate attributeName="opacity" values="0.2;1;0.2" dur="1s" begin="0.3s" repeatCount="indefinite"/></circle>
+        <circle cx="70"  cy="2"  r="5" fill="#fbbf24"><animate attributeName="opacity" values="1;0.2;1"   dur="1s" begin="0.6s" repeatCount="indefinite"/></circle>
+        <!-- Tractor beam (opacity toggled by intro.js) -->
+        <path id="beam" d="M -30 20 L 30 20 L 70 160 L -70 160 Z" fill="#a5f3fc" opacity="0"/>
+      </g>
+
+      <!-- ── Girl character (position & opacity animated by intro.js) ── -->
+      <g id="girlGroup" opacity="0" transform="translate(400,330) scale(0.7)">
+        <!-- Shadow -->
+        <ellipse cx="0" cy="78" rx="34" ry="7" fill="#000" opacity="0.25"/>
+        <!-- Body / skirt -->
+        <path d="M-16 30 Q-20 60 -14 78 L14 78 Q20 60 16 30 Z" fill="#c4b5fd"/>
+        <rect x="-17" y="32" width="34" height="14" rx="6" fill="#a78bfa"/>
+        <!-- Head -->
+        <ellipse cx="0" cy="0"  rx="17" ry="19" fill="#3a2a4a"/>
+        <ellipse cx="0" cy="2"  rx="13" ry="14" fill="#f3d9c4"/>
+        <!-- Hair -->
+        <path d="M-13 -6 Q0 -20 13 -6 L13 4 Q13 -8 0 -9 Q-13 -8 -13 4 Z" fill="#3a2a4a"/>
+        <!-- Eyes -->
+        <circle cx="-5" cy="2" r="1.6" fill="#1a1a1a"/>
+        <circle cx="5"  cy="2" r="1.6" fill="#1a1a1a"/>
+        <!-- Smile -->
+        <path d="M-4 8 Q0 10 4 8" stroke="#8a5a4a" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <!-- Space helmet -->
+        <ellipse cx="0" cy="-14" rx="15" ry="6" fill="#1a1a2e" opacity="0.9"/>
+        <circle cx="-15" cy="-18" r="9" fill="#67e8f9" opacity="0.85"><animate attributeName="opacity" values="0.5;0.95;0.5" dur="2s" repeatCount="indefinite"/></circle>
+        <circle cx="15"  cy="-18" r="9" fill="#67e8f9" opacity="0.85"><animate attributeName="opacity" values="0.95;0.5;0.95" dur="2s" repeatCount="indefinite"/></circle>
+        <ellipse cx="0" cy="-20" rx="22" ry="9" fill="none" stroke="#e0e7ff" stroke-width="1.5" opacity="0.6"/>
+        <!-- Legs -->
+        <rect x="-12" y="44" width="9" height="30" rx="4" fill="#8b7ab8"/>
+        <rect x="3"   y="44" width="9" height="30" rx="4" fill="#8b7ab8"/>
+      </g>
+
+      <!-- Skip button (SVG text element — hidden by intro.js after name reveal) -->
+      <text id="skipBtn" x="755" y="30" text-anchor="end" font-family="Space Mono, monospace" font-size="12" fill="#a78bfa" opacity="0.8" style="cursor:pointer;user-select:none">skip ⏵</text>
+
+      <!-- Name plate (faded in at end of sequence by intro.js) -->
+      <g id="nameReveal" opacity="0">
+        <text x="400" y="440" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="34" font-weight="700" fill="#f0eeff">Riya Singh</text>
+        <text x="400" y="468" text-anchor="middle" font-family="Space Mono, monospace"    font-size="13" fill="#67e8f9" letter-spacing="2">FULL-STACK · MOBILE · CLOUD ENGINEER</text>
+      </g>
+
+    </svg>
+  </div>
+</div><!-- /intro-overlay -->
+
+<!-- ===============================================================
+     MAIN PORTFOLIO CONTENT
+     All sections below are hidden behind the intro overlay and
+     revealed once the overlay fades out.
+     =============================================================== -->
+<div class="wrap">
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <div class="hero-inner reveal">
+      <div class="hero-tag">// CREW DOSSIER — TRANSMISSION RECEIVED</div>
+      <h1>Riya Singh</h1>
+      <div class="hero-role">FULL-STACK · MOBILE · CLOUD ENGINEER</div>
+      <p class="hero-bio">
+        Final-year Computer Science engineer who has spent two internships shipping production-grade
+        systems across mobile, backend, and cloud — from a microservices banking platform to a
+        smart-cart retail app with real-time hardware sync. Based in Bengaluru, India.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View Projects →</a>
+        <a href="#comms"    class="btn btn-outline">Open Comms</a>
+      </div>
+      <!-- Key stats strip -->
+      <div class="stats">
+        <div class="stat"><div class="num">9.00</div><div class="label">CGPA / 10.00</div></div>
+        <div class="stat"><div class="num">2</div>   <div class="label">INTERNSHIPS COMPLETED</div></div>
+        <div class="stat"><div class="num">16+</div> <div class="label">REST APIs SHIPPED</div></div>
+        <div class="stat"><div class="num">2026</div><div class="label">EXPECTED GRADUATION</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT / DOSSIER ── -->
+  <section class="section" id="about">
+    <div class="reveal">
+      <div class="eyebrow">Dossier</div>
+      <h2>Crew Record</h2>
+      <div class="about-grid">
+        <!-- Objective / bio panel -->
+        <div class="panel">
+          <div class="panel-label"><span class="dot" style="background:var(--cyan)"></span>OBJECTIVE</div>
+          <p style="color:var(--text-dim);font-size:.97rem;line-height:1.75">
+            Computer Science undergraduate with a 9.0/10 CGPA and two software engineering internships
+            behind her, delivering production applications across Flutter, Spring Boot, Node.js, and
+            Microsoft Azure. Strong foundation in data structures, system design, and end-to-end feature
+            development — comfortable owning a feature from API contract to UI polish.
+          </p>
+        </div>
+        <!-- ID card table -->
+        <div class="id-card">
+          <div class="id-row"><span>UNIVERSITY</span><span>CMR University, Bengaluru</span></div>
+          <div class="id-row"><span>PROGRAM</span>   <span>B.Tech, CSE</span></div>
+          <div class="id-row"><span>DURATION</span>  <span>Nov 2022 – Jun 2026</span></div>
+          <div class="id-row"><span>CGPA</span>      <span>9.00 / 10.00</span></div>
+          <div class="id-row"><span>PU COLLEGE</span><span>St. Joseph's ICPUC — 95%</span></div>
+          <div class="id-row"><span>BASE</span>      <span>Bengaluru, India</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SYSTEMS / SKILLS ── -->
+  <section class="section" id="systems">
+    <div class="reveal">
+      <div class="eyebrow">Sys.Status</div>
+      <h2>Onboard Systems</h2>
+      <div class="sys-grid">
+
+        <div class="panel">
+          <div class="panel-label"><span class="dot" style="background:var(--cyan)"></span>LANGUAGES</div>
+          <div class="chip-row">
+            <span class="chip">Java</span>
+            <span class="chip">Python</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">Dart</span>
+            <span class="chip">C</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-label"><span class="dot" style="background:var(--violet)"></span>BACKEND &amp; FRAMEWORKS</div>
+          <div class="chip-row">
+            <span class="chip">Spring Boot</span>
+            <span class="chip">Spring Security</span>
+            <span class="chip">Node.js / Express</span>
+            <span class="chip">Flask</span>
+            <span class="chip">Microservices</span>
+            <span class="chip">REST APIs</span>
+            <span class="chip">JWT</span>
+            <span class="chip">RBAC</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-label"><span class="dot" style="background:var(--amber)"></span>MOBILE &amp; FRONTEND</div>
+          <div class="chip-row">
+            <span class="chip">Flutter</span>
+            <span class="chip">Riverpod</span>
+            <span class="chip">Dio</span>
+            <span class="chip">MSAL</span>
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-label"><span class="dot" style="background:var(--green)"></span>DATABASES</div>
+          <div class="chip-row">
+            <span class="chip">MySQL</span>
+            <span class="chip">PostgreSQL</span>
+            <span class="chip">MongoDB</span>
+            <span class="chip">Firebase Realtime DB</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-label"><span class="dot" style="background:var(--cyan)"></span>CLOUD &amp; TOOLS</div>
+          <div class="chip-row">
+            <span class="chip">Azure App Service</span>
+            <span class="chip">Azure SignalR</span>
+            <span class="chip">Entra External ID</span>
+            <span class="chip">GitHub</span>
+            <span class="chip">Postman</span>
+            <span class="chip">Swagger / OpenAPI</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-label"><span class="dot" style="background:var(--violet)"></span>DATA SCIENCE</div>
+          <div class="chip-row">
+            <span class="chip">Scikit-learn</span>
+            <span class="chip">Random Forest</span>
+            <span class="chip">Feature Engineering</span>
+            <span class="chip">Time-Series Analysis</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MISSION LOG / EXPERIENCE ── -->
+  <section class="section" id="log">
+    <div class="reveal">
+      <div class="eyebrow">Mission Log</div>
+      <h2>Internship Experience</h2>
+      <div class="timeline">
+
+        <!-- Clover Infotech -->
+        <div class="log-entry">
+          <div class="log-date">JAN 2026 — MAR 2026</div>
+          <div class="log-role">IT Intern, Software Engineering</div>
+          <div class="log-org">Clover Infotech (Remote)</div>
+          <ul class="log-bullets">
+            <li>Architected a microservices-based banking platform using Java, Spring Boot, MySQL, Spring Security, and JWT; independently built 8+ RESTful APIs covering customer onboarding, account management, deposits, withdrawals, and transfers.</li>
+            <li>Designed OpenAPI/Swagger contracts, implemented RBAC, DTO layers, repository patterns, validation, and exception handling; participated in structured code reviews.</li>
+          </ul>
+          <div class="chip-row">
+            <span class="chip">Spring Boot</span>
+            <span class="chip">MySQL</span>
+            <span class="chip">JWT</span>
+            <span class="chip">RBAC</span>
+          </div>
+        </div>
+
+        <!-- Indzone Tech -->
+        <div class="log-entry">
+          <div class="log-date">NOV 2025 — JUN 2026</div>
+          <div class="log-role">Software Engineer Intern</div>
+          <div class="log-org">Indzone Tech Pvt. Ltd. (Remote)</div>
+          <ul class="log-bullets">
+            <li>Engineered the Magcoff SmartCart platform (Flutter + Node.js/Express + MongoDB Atlas + Azure) — 8+ REST APIs, real-time cart sync via Azure SignalR, QR-based trolley linking, and JWT auth via Azure Entra External ID.</li>
+            <li>Built a full-stack e-commerce platform (Flask + PostgreSQL) and a Flutter-based pet-services app with Firebase auth, service listings, booking management, and cloud deployment on Azure App Service.</li>
+          </ul>
+          <div class="chip-row">
+            <span class="chip">Flutter</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">MongoDB Atlas</span>
+            <span class="chip">Azure SignalR</span>
+            <span class="chip">Entra External ID</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURED PROJECTS ── -->
+  <section class="section" id="projects">
+    <div class="reveal">
+      <div class="eyebrow">Viewport</div>
+      <h2>Featured Projects</h2>
+      <div class="proj-grid">
+
+        <!-- Magcoff SmartCart -->
+        <div class="project-card">
+          <div class="proj-head">
+            <div class="porthole">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.6" aria-hidden="true">
+                <circle cx="9"  cy="20" r="1.4" fill="#67e8f9" stroke="none"/>
+                <circle cx="17" cy="20" r="1.4" fill="#67e8f9" stroke="none"/>
+                <path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20 7H6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="proj-title">Magcoff SmartCart</div>
+              <span class="status active"><span class="sdot"></span>ACTIVE DEVELOPMENT</span>
+            </div>
+          </div>
+          <p class="proj-desc">A full-stack retail mobile app pairing smart-cart hardware with a Flutter client. Azure AD B2C / Entra auth via MSAL, Riverpod state management, real-time cart sync over Azure SignalR, UPI/card/wallet payment flows, order history, wishlist, and QR-based product scanning, backed by a Node.js + MongoDB service layer.</p>
+          <div class="chip-row">
+            <span class="chip">Flutter</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">MongoDB</span>
+            <span class="chip">Azure</span>
+          </div>
+          <div class="proj-links">
+            <a class="proj-link" href="https://github.com/RSingh-07/magcoff-backend" target="_blank" rel="noopener">↗ magcoff-backend</a>
+          </div>
+        </div>
+
+        <!-- Smart Hypoxia Prediction -->
+        <div class="project-card">
+          <div class="proj-head">
+            <div class="porthole">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.6" aria-hidden="true">
+                <path d="M2 12h3l2 5 4-12 3 9 2-5h6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="proj-title">Smart Hypoxia Prediction</div>
+              <span class="status review"><span class="sdot"></span>UNDER REVIEW — ICIMBRE</span>
+            </div>
+          </div>
+          <p class="proj-desc">An ML early-warning pipeline for ICU hypoxia detection, processing SpO₂, heart-rate, and blood-pressure time-series from roughly 300 patients. Uses Random Forest with sliding-window segmentation to deliver a 120-second prediction lead time, evaluated via AUPRC and event-level sensitivity. Capstone research manuscript currently under submission to the ICIMBRE Conference.</p>
+          <div class="chip-row">
+            <span class="chip">Python</span>
+            <span class="chip">Scikit-learn</span>
+            <span class="chip">Random Forest</span>
+          </div>
+          <div class="proj-links">
+            <a class="proj-link" href="https://github.com/RSingh-07/Smart_hypoxia_prediction" target="_blank" rel="noopener">↗ Smart_hypoxia_prediction</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TRAINING LOG / EXTRACURRICULAR ── -->
+  <section class="section" id="training">
+    <div class="reveal">
+      <div class="eyebrow">Training Log</div>
+      <h2>Extracurricular Activity</h2>
+      <div class="train-row">
+
+        <div class="train-card">
+          <div class="t-title">Hackquest 2025</div>
+          <div class="t-venue">Cybersecurity Hackathon</div>
+          <p>Simulated a phishing attack using XAMPP, PHP, and Python to demonstrate security vulnerabilities and ethical awareness.</p>
+        </div>
+
+        <div class="train-card">
+          <div class="t-title">Arduino Project Expo 2024</div>
+          <div class="t-venue">ECE Dept, IEEE</div>
+          <p>Designed a biometric door lock with fingerprint authentication and relay control; awarded for technical presentation.</p>
+        </div>
+
+        <div class="train-card">
+          <div class="t-title">Design Thinking Day 2023</div>
+          <div class="t-venue">CAUSE Global Innovation Challenge</div>
+          <p>Contributed to rapid ideation and pitch under the "Spirit of Innovation" theme, focused on user-centric problem-solving.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── COMMS / CONTACT ── -->
+  <section class="section" id="comms">
+    <div class="reveal">
+      <div class="eyebrow">Comms</div>
+      <h2>Open a Channel</h2>
+      <div class="comms-panel">
+        <div class="comms-grid">
+          <div class="comm-row">
+            <span class="comm-channel">EMAIL</span>
+            <a class="comm-value" href="mailto:537riya@gmail.com">537riya@gmail.com</a>
+          </div>
+          <div class="comm-row">
+            <span class="comm-channel">PHONE</span>
+            <a class="comm-value" href="tel:+917483356537">+91 74833 56537</a>
+          </div>
+          <div class="comm-row">
+            <span class="comm-channel">GITHUB</span>
+            <a class="comm-value" href="https://github.com/RSingh-07" target="_blank" rel="noopener">RSingh-07</a>
+          </div>
+          <div class="comm-row">
+            <span class="comm-channel">LINKEDIN</span>
+            <a class="comm-value" href="https://www.linkedin.com/in/riya-singh7" target="_blank" rel="noopener">riya-singh7</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>TRANSMISSION ENDS // © 2026 RIYA SINGH<span class="cursor">&nbsp;</span></footer>
+
+</div><!-- /wrap -->
+
+<!-- ===============================================================
+     SCRIPTS
+     Loaded at the bottom of <body> so the DOM is fully parsed.
+     Order matters: background first (fills SVG before paint),
+     then intro sequence, then scroll-reveal for main content.
+     =============================================================== -->
+<script src="assets/js/background.js"></script>
+<script src="assets/js/intro.js"></script>
+<script src="assets/js/scroll-reveal.js"></script>
+
+</body>
+</html>
